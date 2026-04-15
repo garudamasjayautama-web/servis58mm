@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Servis – Garuda Servis Center</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0f0f0f;
+    --panel: #1a1a1a;
+    --border: #2e2e2e;
+    --accent: #e8a020;
+    --accent2: #c0392b;
+    --text: #e8e8e8;
+    --muted: #777;
+    --input-bg: #111;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+  }
+
+  /* === HEADER === */
+  .header {
+    width: 100%;
+    max-width: 520px;
+    margin-bottom: 28px;
+    border-left: 4px solid var(--accent);
+    padding-left: 16px;
+  }
+  .header .brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .header .sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* === CARD FORM === */
+  .card {
+    width: 100%;
+    max-width: 520px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px 24px;
+    position: relative;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .section-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .field {
+    margin-bottom: 18px;
+  }
+  .field label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.95rem;
+    padding: 10px 12px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(232,160,32,.12);
+  }
+  .field textarea { resize: vertical; min-height: 70px; }
+
+  /* no counter */
+  .no-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .no-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--border);
+    line-height: 1;
+    min-width: 36px;
+  }
+
+  /* bottom bar */
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .btn {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 3px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity .2s, transform .1s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-print {
+    background: var(--accent);
+    color: #000;
+    font-weight: 600;
+  }
+  .btn-reset {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .btn:hover { opacity: .85; }
+
+  /* ===== PRINT STYLES (58mm thermal) ===== */
+  @media print {
+    @page {
+      width: 58mm;
+      margin: 3mm 2mm;
+    }
+
+    body, html {
+      background: #fff !important;
+      color: #000 !important;
+      padding: 0;
+      margin: 0;
+    }
+
+    .header, .card, .btn-row { display: none; }
+    .receipt { display: block !important; }
+  }
+
+  /* === RECEIPT (hidden on screen) === */
+  .receipt {
+    display: none;
+  }
+  .receipt-inner {
+    width: 54mm;
+    font-family: 'Courier New', monospace;
+    font-size: 8.5pt;
+    color: #000;
+    background: #fff;
+  }
+  .r-center { text-align: center; }
+  .r-bold { font-weight: bold; }
+  .r-lg { font-size: 11pt; font-weight: bold; }
+  .r-sm { font-size: 7.5pt; }
+  .r-div { border-top: 1px dashed #000; margin: 3px 0; }
+  .r-row { display: flex; justify-content: space-between; margin: 1.5px 0; }
+  .r-label { color: #555; min-width: 22mm; }
+  .r-val { font-weight: 600; flex: 1; }
+  .r-keluhan { margin-top: 2px; white-space: pre-wrap; word-break: break-word; }
+  .r-footer { font-size: 7pt; text-align: center; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="brand">Garuda Servis</div>
+  <div class="sub">Garuda Mas Jaya · Form Penerimaan</div>
+</div>
+
+<!-- FORM CARD -->
+<div class="card">
+  <div class="section-title">▸ Data Pelanggan &amp; Kendaraan</div>
+
+  <div class="field">
+    <label>No. Urut</label>
+    <div class="no-row">
+      <div class="no-badge" id="noUrut">—</div>
+      <input type="number" id="inputNo" placeholder="isi manual jika perlu" min="1"
+        oninput="document.getElementById('noUrut').textContent = this.value || '—'">
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Nama</label>
+    <input type="text" id="nama" placeholder="Nama pelanggan">
+  </div>
+
+  <div class="field">
+    <label>Keluhan</label>
+    <textarea id="keluhan" placeholder="Deskripsi keluhan / kerusakan"></textarea>
+  </div>
+
+  <div class="field">
+    <label>Tipe Sepeda / Motor</label>
+    <input type="text" id="tipe" placeholder="mis. Honda Beat 2021">
+  </div>
+
+  <div class="field">
+    <label>Alamat</label>
+    <textarea id="alamat" placeholder="Alamat pelanggan" style="min-height:56px"></textarea>
+  </div>
+
+  <div class="field">
+    <label>No. WhatsApp</label>
+    <input type="tel" id="nowa" placeholder="08xxxxxxxxxx">
+  </div>
+
+  <div class="field">
+    <label>Estimasi Biaya (Rp)</label>
+    <input type="text" id="estimasi" placeholder="opsional">
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-print" onclick="cetakStruk()">⎙ Print Struk</button>
+    <button class="btn btn-reset" onclick="resetForm()">↺ Reset</button>
+  </div>
+</div>
+
+<!-- RECEIPT (only visible during print) -->
+<div class="receipt" id="receipt">
+  <div class="receipt-inner" id="receiptInner"></div>
+</div>
+
+<script>
+  function pad(n, len=2){ return String(n).padStart(len,'0'); }
+
+  function nowStr(){
+    const d = new Date();
+    return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}  ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function buildReceipt(){
+    const no       = document.getElementById('inputNo').value || '-';
+    const nama     = document.getElementById('nama').value || '-';
+    const keluhan  = document.getElementById('keluhan').value || '-';
+    const tipe     = document.getElementById('tipe').value || '-';
+    const alamat   = document.getElementById('alamat').value || '-';
+    const nowa     = document.getElementById('nowa').value || '-';
+    const estimasi = document.getElementById('estimasi').value;
+
+    return `
+<div class="r-center r-lg">GARUDA SERVIS CENTER</div>
+<div class="r-center r-sm">Garuda Mas Jaya</div>
+<div class="r-div"></div>
+
+<div class="r-center r-sm">${nowStr()}</div>
+<div class="r-center r-bold" style="font-size:9.5pt;margin:2px 0">NO. ${no}</div>
+
+<div class="r-div"></div>
+
+<div class="r-row"><span class="r-label">Nama</span><span class="r-val">${nama}</span></div>
+<div class="r-row"><span class="r-label">WA</span><span class="r-val">${nowa}</span></div>
+<div class="r-row"><span class="r-label">Alamat</span><span class="r-val">${alamat}</span></div>
+<div class="r-row"><span class="r-label">Kendaraan</span><span class="r-val">${tipe}</span></div>
+
+<div class="r-div"></div>
+
+<div class="r-bold r-sm" style="margin-bottom:2px">KELUHAN:</div>
+<div class="r-keluhan r-sm">${keluhan}</div>
+
+${estimasi ? `<div class="r-div"></div><div class="r-row"><span class="r-label">Est. Biaya</span><span class="r-val r-bold">Rp ${estimasi}</span></div>` : ''}
+
+<div class="r-div"></div>
+<div class="r-footer">Terima kasih atas kepercayaan Anda<br>— Garuda Servis Center —</div>
+`;
+  }
+
+  function cetakStruk(){
+    document.getElementById('receiptInner').innerHTML = buildReceipt();
+    window.print();
+  }
+
+  function resetForm(){
+    ['inputNo','nama','keluhan','tipe','alamat','nowa','estimasi'].forEach(id=>{
+      document.getElementById(id).value='';
+    });
+    document.getElementById('noUrut').textContent='—';
+  }
+</script>
+</body>
+</html>
